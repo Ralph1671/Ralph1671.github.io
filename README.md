@@ -46,7 +46,7 @@ Edit `js/config.js`:
 - `github`, `linkedin`: profile links shown on the Contact page
 - `contactEmail`, `formEndpoint`: where the contact form delivers messages
 
-The form uses [FormSubmit](https://formsubmit.co). It needs a one-time activation: submit a test message, then confirm the activation email. Afterwards, replace the address in `formEndpoint` with the random alias FormSubmit provides so the address is not exposed in the page source.
+The form uses [FormSubmit](https://formsubmit.co). It needs a one-time activation: put the recipient address in `formEndpoint` (`https://formsubmit.co/ajax/<address>`), submit a test message, then confirm the activation email. Afterwards, replace the address in `formEndpoint` with the random alias FormSubmit provides. `contactEmail` is used by the fallback shown when sending fails (mail link and copy), so it remains visible in the page source.
 
 ## Notes
 
