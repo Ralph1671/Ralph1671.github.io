@@ -7,9 +7,9 @@
   $$('[data-ko]').forEach(function(el){el.setAttribute('data-en',el.innerHTML)});
   var T={
     en:{sending:'Sending…',ok:'Thanks — your message was sent.',fillAll:'Please fill in every field.',badMail:'Please enter a valid email address.',wait:'Please wait a moment before sending again.',
-        fail:'Could not send from this page. Copy your message and email it directly to ',copied:'Copied.',copyFail:'Copy failed — please select the text and copy it manually.',subject:'Message from the profile site'},
+        fail:'Could not send from this page. Copy your message and email it directly to ',copied:'Copied.',copyFail:'Copy failed — please select the text and copy it manually.',subject:'Message from the branding site'},
     ko:{sending:'보내는 중…',ok:'감사합니다. 메시지가 전송되었습니다.',fillAll:'모든 항목을 입력해 주세요.',badMail:'올바른 이메일 주소를 입력해 주세요.',wait:'잠시 후 다시 보내 주세요.',
-        fail:'이 페이지에서 보내지 못했습니다. 메시지를 복사해 아래 주소로 직접 보내 주세요: ',copied:'복사했습니다.',copyFail:'복사하지 못했습니다. 직접 선택해 복사해 주세요.',subject:'프로필 사이트 문의'}
+        fail:'이 페이지에서 보내지 못했습니다. 메시지를 복사해 아래 주소로 직접 보내 주세요: ',copied:'복사했습니다.',copyFail:'복사하지 못했습니다. 직접 선택해 복사해 주세요.',subject:'브랜딩 사이트 문의'}
   };
   var lang='en';
   function tr(k){return T[lang][k]}
@@ -89,7 +89,7 @@
     send.disabled=true;setStatus(tr('sending'));
     var ctrl=window.AbortController?new AbortController():null,timer=setTimeout(function(){ctrl&&ctrl.abort()},15000);
     fetch(cfg.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:name,email:email,message:msg,_subject:'[Profile site] Message from '+name,_template:'table',_captcha:'false'}),
+      body:JSON.stringify({name:name,email:email,message:msg,_subject:'[Branding site] Message from '+name,_template:'table',_captcha:'false'}),
       signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
     .then(function(x){
