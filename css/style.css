@@ -1,0 +1,174 @@
+:root{
+  --bg:#F2F2F0;--ink:#161616;--muted:#5E5E5B;--chip:rgba(242,242,240,.86);--line:rgba(0,0,0,.16);--ring:rgba(0,0,0,.22);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#080808;--ink:#EDEDEA;--muted:#9A9A95;--chip:rgba(8,8,8,.8);--line:rgba(255,255,255,.18);--ring:rgba(255,255,255,.28);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#080808;--ink:#EDEDEA;--muted:#9A9A95;--chip:rgba(8,8,8,.8);--line:rgba(255,255,255,.18);--ring:rgba(255,255,255,.28);color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Mono","Gothic A1",-apple-system,"Apple SD Gothic Neo",sans-serif;overscroll-behavior:none;transition:background-color .4s ease}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:1}
+.view{position:fixed;inset:0;z-index:2;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;pointer-events:none;
+  padding:calc(env(safe-area-inset-top,0px) + 40px) 40px calc(env(safe-area-inset-bottom,0px) + 120px) calc(env(safe-area-inset-left,0px) + 40px)}
+.view::-webkit-scrollbar{display:none}
+.view[hidden]{display:none}
+.col{max-width:54rem;pointer-events:auto;touch-action:pan-y}
+.view-home .col{pointer-events:none}
+.view-home nav{pointer-events:auto;width:fit-content;max-width:100%}
+.display{margin:0;font-family:"Archivo Black","Gothic A1","Arial Black",Impact,sans-serif;font-weight:400;
+  font-size:clamp(44px,8vw,112px);line-height:.92;letter-spacing:-.025em;color:color-mix(in srgb,var(--ink) 80%,transparent)}
+.display:focus{outline:none}
+.view-home .display{margin-bottom:22px}
+.role{margin:0 0 36px;font-weight:500;font-size:clamp(14px,1.4vw,19px);line-height:1.5;color:color-mix(in srgb,var(--ink) 88%,transparent)}
+.pages{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.pages a{display:inline-flex;align-items:baseline;padding:2px 0;font-family:"Archivo Black","Gothic A1","Arial Black",Impact,sans-serif;
+  font-size:clamp(24px,2.8vw,38px);line-height:1.15;letter-spacing:-.01em;text-decoration:none;color:color-mix(in srgb,var(--ink) 80%,transparent);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.pages a:hover,.pages a:focus-visible{transform:translateX(10px);color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid #2F6FE0;outline-offset:4px}
+.back{display:inline-flex;gap:8px;margin-bottom:26px;font-size:12px;letter-spacing:.04em;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.page-title{font-size:clamp(40px,8vw,120px);margin-bottom:36px}
+.body{font-size:clamp(13px,1.05vw,15px);line-height:1.7;color:color-mix(in srgb,var(--ink) 90%,transparent);text-shadow:0 0 2px var(--bg),0 0 12px var(--bg)}
+.body p{margin:0}
+.lead{max-width:30ch;margin:0 0 22px!important;font-family:"Archivo Black","Gothic A1","Arial Black",Impact,sans-serif;
+  font-size:clamp(20px,2.4vw,32px);line-height:1.25;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 80%,transparent);text-shadow:none}
+.intro-copy{max-width:52ch;margin-bottom:44px!important}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;margin-bottom:44px;max-width:46rem}
+.pillar .n{font-size:12px;color:var(--muted)}
+.pillar h3{margin:4px 0 6px;font-family:"Archivo Black","Gothic A1",sans-serif;font-weight:400;font-size:clamp(16px,1.5vw,20px);letter-spacing:-.01em}
+.pillar p{color:var(--muted)}
+.quote{max-width:40ch;margin-bottom:44px!important;font-family:"Archivo Black","Gothic A1",sans-serif;font-size:clamp(16px,1.8vw,24px);line-height:1.3}
+.next{display:inline-flex;align-items:center;gap:12px;font-family:"Archivo Black","Gothic A1",sans-serif;font-size:clamp(20px,2.2vw,30px);
+  color:color-mix(in srgb,var(--ink) 80%,transparent);text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.next:hover{transform:translateX(10px);color:var(--ink)}
+.arr,.ext{width:.6em;height:.6em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.timeline{list-style:none;margin:0 0 44px;padding:0;max-width:46rem}
+.timeline li{display:grid;grid-template-columns:7.5rem 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.timeline .yr{color:var(--muted);font-size:12px;letter-spacing:.04em;padding-top:.3em}
+.timeline h3{margin:0;font-family:"Archivo Black","Gothic A1",sans-serif;font-weight:400;font-size:clamp(18px,1.8vw,24px)}
+.timeline .r{color:var(--muted);margin:2px 0 8px!important}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-bottom:44px}
+.sub{margin:0 0 12px;font-family:"Archivo Black","Gothic A1",sans-serif;font-weight:400;font-size:clamp(16px,1.6vw,22px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:3.2rem 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.list .yr{color:var(--muted);font-size:12px;padding-top:.2em}
+.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:36px}
+.big-link{display:inline-flex;align-items:center;gap:10px;font-family:"Archivo Black","Gothic A1",sans-serif;font-size:clamp(22px,3vw,40px);
+  color:color-mix(in srgb,var(--ink) 80%,transparent);text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.big-link:hover{transform:translateX(10px);color:var(--ink)}
+.meta{display:grid;grid-template-columns:6rem 1fr;gap:6px 20px;margin:0 0 44px}
+.meta dt{color:var(--muted)}.meta dd{margin:0}
+.icon-btn{position:fixed;z-index:5;width:40px;height:40px;border-radius:999px;border:1px solid var(--ring);background:var(--chip);color:var(--ink);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  font:600 11px/1 "IBM Plex Mono",monospace;padding:0}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lang-btn{top:calc(env(safe-area-inset-top,0px) + 16px);right:16px}
+.theme-btn{top:calc(env(safe-area-inset-top,0px) + 16px);right:64px}
+.grav-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 16px);right:16px;font-size:18px}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:block}:root[data-theme="dark"] .theme-btn .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-btn .i-sun{display:block}:root:not([data-theme="light"]) .theme-btn .i-moon{display:none}}
+@media (max-width:640px){
+  .view{padding-left:22px;padding-right:22px;padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+  .pillars,.cols2{grid-template-columns:1fr}
+  .timeline li{grid-template-columns:1fr;gap:6px}
+}
+/* Korean glyphs fall back to Gothic A1: match the heavy display weight without faux-bolding Archivo Black */
+.display,.pages a,.lead,.pillar h3,.quote,.next,.timeline h3,.sub,.big-link{font-weight:800;font-synthesis:none}
+
+/* ---- v2 additions ---- */
+.col.wide{max-width:64rem}
+.kicker{margin:-18px 0 14px!important;font-family:"Archivo Black","Gothic A1",sans-serif;font-weight:800;font-size:clamp(14px,1.4vw,18px);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sub{margin-top:8px}
+.note{margin-top:10px!important;font-size:12px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:6px 0 6px;align-items:start}
+.shot{margin:0;background:var(--chip);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in;text-shadow:none}
+.shot.full{grid-column:1/-1}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:10px 14px 12px;font-size:12px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line)}
+.pillars{margin-bottom:48px}
+.pillars+.sub,.list+.sub,.timeline+.sub,.note+.sub{margin-top:8px}
+.wide-list{max-width:52rem;margin-bottom:44px}
+.wide-list li{grid-template-columns:5.2rem 1fr}
+.timeline{margin-bottom:48px}
+.big-link.sm{font-size:clamp(16px,1.8vw,24px)}
+.contact-links{margin:8px 0 40px}
+.lightbox{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;background:#fff}
+.lb-x{top:16px;right:16px;color:var(--ink)}
+/* contact form */
+.form{max-width:36rem;margin:0 0 44px;display:flex;flex-direction:column;gap:16px;text-shadow:none}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.form input[type=text],.form input[type=email],.form textarea{width:100%;font:inherit;font-size:15px;letter-spacing:0;color:var(--ink);background:var(--chip);border:1px solid var(--ring);border-radius:10px;padding:12px 14px;outline:none;text-shadow:none;resize:vertical;-webkit-user-select:text;user-select:text}
+.form input:focus,.form textarea:focus{border-color:#2F6FE0;box-shadow:0 0 0 3px rgba(47,111,224,.25)}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 14px/1 "IBM Plex Mono","Gothic A1",monospace;padding:14px 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.88}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ring)}
+.form-status{font-size:13px;color:var(--muted)}
+.form-status.ok{color:#1a8f4d}.form-status.err{color:#c0392b}
+.fallback{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px;border:1px dashed var(--ring);border-radius:12px;background:var(--chip)}
+.fallback[hidden]{display:none}
+.fallback p{flex:1 1 100%;margin:0;font-size:13px}
+@media (max-width:640px){.gallery{grid-template-columns:1fr}.wide-list li{grid-template-columns:1fr;gap:2px}}
+/* Korean glyphs: keep display weight */
+.kicker,.btn{font-synthesis:none}
+
+/* Scrolling: the whole page area (not only the text column) must catch wheel/touch scrolling.
+   Particles still react to the cursor because canvas.js listens on window, not on the canvas. */
+.view:not(.view-home){pointer-events:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+
+/* ---- v3: stats, chips, effect switcher, music ---- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:0 0 40px;max-width:46rem}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--chip);text-shadow:none}
+.stat b{display:block;margin-bottom:6px;font-family:"Archivo Black","Gothic A1",sans-serif;font-size:clamp(22px,2.6vw,34px);line-height:1;font-weight:800;font-synthesis:none}
+.stat span{font-size:12px;line-height:1.4;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none;max-width:52rem}
+.chips li{border:1px solid var(--ring);border-radius:999px;padding:6px 12px;font-size:12.5px;line-height:1.4;background:var(--chip);text-shadow:none}
+.timeline.tight{margin-bottom:36px}
+.timeline.tight li{padding:10px 0;grid-template-columns:7rem 1fr}
+.timeline.tight h3{font-size:clamp(16px,1.6vw,20px)}
+.timeline.tight .r{margin:2px 0 0!important}
+.fxsw{position:fixed;z-index:5;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:inline-flex;align-items:center;height:40px;
+  border:1px solid var(--ring);border-radius:999px;background:var(--chip);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);overflow:hidden}
+.fxsw button{border:0;background:transparent;color:var(--ink);cursor:pointer;font:600 12px/1 "IBM Plex Mono","Gothic A1",monospace;height:100%;padding:0 12px}
+.fxsw button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.fxsw-arrow{font-size:18px!important;padding:0 12px 2px!important}
+.fxsw-name{min-width:9.5em;letter-spacing:.02em}
+.music-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 16px);right:64px}
+.music-btn svg{width:20px;height:20px}
+.music-btn .m-off{opacity:1}
+.music-btn[aria-pressed="true"] .m-off{display:none}
+.music-btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.music-label{position:fixed;z-index:5;right:112px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);font-size:11.5px;color:var(--muted);letter-spacing:.03em;pointer-events:none}
+.music-label[hidden]{display:none}
+.grav-btn[hidden]{display:none}
+@media (max-width:640px){.music-label{display:none}.fxsw-name{min-width:7.5em}.timeline.tight li{grid-template-columns:1fr;gap:2px}}
+
+/* calmer background behind reading pages */
+canvas{transition:opacity .5s ease}
+body[data-page="about"] canvas,body[data-page="product"] canvas,body[data-page="contact"] canvas{opacity:.42}
+
+/* ---- v4: credentials emphasis ---- */
+.chips.strong li{display:flex;flex-direction:column;gap:2px;padding:9px 16px;border-color:var(--ink);border-radius:14px;font-size:13px}
+.chips.strong li b{font-weight:600}
+.chips small{font-size:11px;color:var(--muted)}
+.patent{max-width:46rem;margin:0 0 32px;padding:16px 18px;border:1px solid var(--ink);border-radius:14px;background:var(--chip);text-shadow:none}
+.patent .tag{display:inline-block;margin-bottom:10px;padding:3px 10px;border:1px solid var(--ink);border-radius:999px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.patent h4{margin:0;font-family:"Archivo Black","Gothic A1",sans-serif;font-weight:800;font-synthesis:none;font-size:clamp(17px,1.9vw,24px);line-height:1.2}
+.patent .ko{margin-top:2px!important;color:var(--muted)}
+.patent .pm{margin-top:10px!important;font-size:12.5px;color:var(--muted)}
+.pubs{list-style:none;margin:0 0 32px;padding:0;max-width:52rem}
+.pubs li{display:grid;grid-template-columns:3.4rem 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.pubs .yr{color:var(--muted);font-size:12px;padding-top:.2em}
+.pubs a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ring)}
+.pubs a:hover{text-decoration-color:var(--ink)}
+.pubs em{display:block;margin-top:2px;font-style:normal;font-size:12px;color:var(--muted)}
+@media (max-width:640px){.pubs li{grid-template-columns:1fr;gap:2px}}
