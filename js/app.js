@@ -17,7 +17,7 @@
     document.documentElement.lang=lang;
     $$('[data-ko]').forEach(function(el){var v=el.getAttribute('data-'+lang);if(v!=null)el.innerHTML=v});
     var b=$('#langBtn');b.textContent=lang==='en'?'KO':'EN';b.setAttribute('aria-label',lang==='en'?'한국어로 보기':'View in English');
-    buildContacts();refreshFx();
+    buildContacts();refreshFx();if(window.Game)Game.lang(lang);
   }
   $('#langBtn').addEventListener('click',function(){lang=lang==='en'?'ko':'en';store.set('rk-lang',lang);applyLang()});
   var sl=store.get('rk-lang');if(sl==='ko')lang='ko';
@@ -107,12 +107,13 @@
   lb.addEventListener('click',closeLb);addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)closeLb()});
 
   /* ---------- hash router ---------- */
-  var views=$$('.view'),titles={about:'About',product:'Product',contact:'Contact'};
+  var views=$$('.view'),titles={about:'About',product:'Product',game:'Game',contact:'Contact'};
   function route(){
     var id=(location.hash||'#home').slice(1);
     if(!views.some(function(v){return v.dataset.view===id}))id='home';
     views.forEach(function(v){v.hidden=v.dataset.view!==id;if(v.dataset.view===id)v.scrollTop=0});
     document.body.setAttribute('data-page',id);
+    if(window.Game)Game.route(id);
     var h=$('.view[data-view="'+id+'"] .display');if(h)h.focus({preventScroll:true});
     document.title=(titles[id]?titles[id]+' — ':'')+'Ralph Taemin Kim — Product Owner';
   }

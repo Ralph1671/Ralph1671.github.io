@@ -130,15 +130,19 @@
   /* ---- engine ---- */
   var ORDER=['sprinkle','pulse','network','radar'],cur='sprinkle',last=0,tt0=performance.now();
   function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);FX[cur].init()}
-  function loop(ts){var t=(ts-tt0)/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;ctx.clearRect(0,0,W,H);
-    FX[cur].frame(t,dt);mouse.vx*=.8;mouse.vy*=.8;requestAnimationFrame(loop)}
+  var minGap=0,lastTs=0; // frame cap (ms between frames); 0 = every frame. The Game page sets ~30 fps while playing.
+  function loop(ts){requestAnimationFrame(loop);
+    if(minGap&&ts-lastTs<minGap-3)return;lastTs=ts;
+    var t=(ts-tt0)/1000,dt=Math.min(.05,Math.max(0,t-last));last=t;ctx.clearRect(0,0,W,H);
+    FX[cur].frame(t,dt);mouse.vx*=.8;mouse.vy*=.8}
   addEventListener('pointermove',function(e){mouse.vx=e.clientX-mouse.x;mouse.vy=e.clientY-mouse.y;mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
   addEventListener('pointerleave',function(){mouse.x=mouse.y=-999});
   addEventListener('resize',size);
   function set(id){if(!FX[id])return cur;cur=id;FX[cur].init();if(window.Sound)window.Sound.setTrack(id);return cur}
   window.FX={order:ORDER,defs:FX,get:function(){return cur},set:set,
     step:function(d){var i=(ORDER.indexOf(cur)+d+ORDER.length)%ORDER.length;return set(ORDER[i])},
-    rotateGravity:function(){gdir=(gdir+1)%4;return ['↓','←','↑','→'][gdir]}};
+    rotateGravity:function(){gdir=(gdir+1)%4;return ['↓','←','↑','→'][gdir]},
+    setFps:function(n){minGap=n?1000/n:0}};
   window.rotateGravity=window.FX.rotateGravity;
   size();requestAnimationFrame(loop);
 })();
