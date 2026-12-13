@@ -1,6 +1,6 @@
-# Ralph Taemin Kim — Personal Profile Site
+# Ralph Taemin Kim — Personal Branding Site
 
-Personal portfolio of Ralph Taemin Kim, Product Owner of HealthPro & HealthPro Bridge at Hanwha Vision.
+Personal branding site of Ralph Taemin Kim, Product Owner of HealthPro & HealthPro Bridge at Hanwha Vision.
 
 **Live site:** https://ralph1671.github.io
 

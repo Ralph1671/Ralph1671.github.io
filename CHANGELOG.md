@@ -1,6 +1,6 @@
 # Development History
 
-Personal profile site of Ralph Taemin Kim. Status: **v1.1.0 development closed (2026-12-13); v1.0.0 released earlier the same day.**
+Personal branding site of Ralph Taemin Kim. Status: **v1.1.0 development closed (2026-12-13); v1.0.0 released earlier the same day.**
 
 ## v1.1.0 — 2026-12-13
 
