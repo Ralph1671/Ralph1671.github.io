@@ -1,6 +1,25 @@
 # Development History
 
-Personal profile site of Ralph Taemin Kim. Status: **v1.0.0 released, development closed (2026-12-13).**
+Personal profile site of Ralph Taemin Kim. Status: **v1.1.0 development closed (2026-12-13); v1.0.0 released earlier the same day.**
+
+## v1.1.0 — 2026-12-13
+
+Goal: product promotion. One new menu, **Game**, placed above Contact. Nothing else in scope changed.
+
+| Area | What changed |
+|---|---|
+| Menu / routing | Home menu is now About · Product · **Game** · Contact; new `#game` route. Product ends with a next-link to Game, and a "Play All Green!" link sits directly under the Product intro. |
+| Game "All Green!" | 60-second round, 4 fictional sites x 6 cameras. Amber = outdated firmware (tap to update; ignored for 9 s it turns into a fault). Red = fault: tap to open the remote diagnosis panel and pick the fix. A wrong fix costs 3 s and points. Score = uptime % x 10 + fixes x 20 − wrong x 30; grade S ≥ 90 %, A ≥ 75 %, else B; best score in `localStorage` (`rk-game-best`). |
+| Fault icons | Each fault has one icon and colour, shown on the symptom badge and on its fix button, so players match the picture instead of reading: power icon (violet) = no response → Reboot; bolt (cyan) = unstable power → PoE power-cycle; sliders (pink) = wrong settings → Remote config. Short text stays for clarity; `aria-label` holds the full sentence. |
+| Controls | Click / tap only (DOM buttons, 44 px minimum touch height, `touch-action: manipulation`). |
+| Graphics | Panels on the site's design tokens; no extra canvas, no images. The background keeps running but is dimmed (.42) on the Game page and capped at ~30 fps while a round is playing (`FX.setFps`, `canvas.js`). |
+| Sound | None of its own. The existing background music is unchanged. |
+| i18n | Static game text in `index.html` (`data-ko`); dynamic text (site names, panel, results) in the `L` dictionary of `js/game.js`. |
+| Files | New: `js/game.js`. Changed: `index.html`, `css/style.css`, `js/app.js` (route + language hooks, page titles), `js/canvas.js` (frame cap), `README.md`, `CHANGELOG.md`, `HANDOFF-v1.1.md`. |
+
+Decisions for v1.1: contact e-mail exposure stays as is (backlog); no new languages; no analytics, blog or case pages; public HealthPro features only and self-drawn graphics (no product UI images in the game).
+
+Verification (local static server + Playwright/Chromium): menu order and routing; full round (start, firmware update, correct and wrong fix, result, play again, KO toggle mid-round, leaving the page resets the round); no console or page errors; no horizontal overflow, no overlap with the fixed controls and touch targets ≥ 44 px at 360x640, 390x844, 844x390, 768x1024, 1024x768 and 1440x900; icon matching checked in light, dark and KO; difficulty sampled with scripted players; also viewed in the artifact viewer (play flow). **Not verified:** real devices and iOS Safari, real touch input (Chromium touch emulation only), low-end device frame rates, audio with the game running, and whether icon matching is actually faster for people (no playtest).
 
 ## v1.0.0 — 2026-12-13
 

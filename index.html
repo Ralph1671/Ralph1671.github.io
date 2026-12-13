@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
 <title>Ralph Taemin Kim — Product Owner, HealthPro &amp; Bridge</title>
-<meta name="claude:search" content="A personal portfolio site for a product owner in video security software, with large display type over a live animated canvas with four selectable backgrounds (sprinkles, heartbeat pulse, device network, radar) and optional generated background music. Three pages: About (career summary), Product (HealthPro cloud platform with official UI images and release history) and Contact (message form). English by default with a Korean switch and light/dark theme; resembles a minimal designer portfolio.">
+<meta name="claude:search" content="A personal portfolio site for a product owner in video security software, with large display type over a live animated canvas with four selectable backgrounds (sprinkles, heartbeat pulse, device network, radar) and optional generated background music. Four pages: About (career summary), Product (HealthPro cloud platform with official UI images and release history), Game (a 60-second tap-to-play casual game about keeping security cameras healthy and fixing faults remotely) and Contact (message form). English by default with a Korean switch and light/dark theme; resembles a minimal designer portfolio.">
 <meta name="description" content="Ralph Taemin Kim — Product Owner of HealthPro &amp; Bridge at Hanwha Vision. PhD, CISSP, CISA. 16+ years across security, logistics/e-commerce and IT services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@
       <nav class="pages" aria-label="Pages">
         <a href="#about" data-ko="소개">About</a>
         <a href="#product" data-ko="프로덕트">Product</a>
+        <a href="#game" data-ko="게임">Game</a>
         <a href="#contact" data-ko="연락처">Contact</a>
       </nav>
     </div>
@@ -127,6 +128,9 @@
       <p class="kicker">HealthPro</p>
       <p class="lead" data-ko="모든 장비를 보고, 고장 나기 전에 고칩니다.">See every device. Fix it before it fails.</p>
       <p class="intro-copy" data-ko="여러 지점의 카메라, 서버, 스토리지 상태를 하나의 클라우드 대시보드로. 설치할 앱도 없습니다.">Cameras, servers and storage across every site &mdash; one cloud dashboard, nothing to install.</p>
+      <div class="contact-links cta">
+        <a class="big-link sm" href="#game"><span data-ko="올 그린! 플레이해 보기">Play All Green!</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+      </div>
 
       <div class="stats">
         <div class="stat"><b>5,000</b><span data-ko="조직당 지점">locations per organization</span></div>
@@ -180,6 +184,36 @@
         <a class="big-link sm" href="https://supportportal.hanwhavision.com/en-ca/products/HealthPro-en" target="_blank" rel="noopener"><span data-ko="공식 제품 페이지">Official product page</span><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
         <a class="big-link sm" href="https://support.hanwhavision.com/hc/en-001/articles/47285867269779-HealthPro-Release-Notes" target="_blank" rel="noopener"><span data-ko="공식 릴리즈 노트">Official release notes</span><svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
       </div>
+      <a class="next" href="#game"><span data-ko="게임">Game</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="view" data-view="game" aria-label="Game" hidden>
+    <div class="col body">
+      <a class="back" href="#home" data-ko="&larr; 처음으로">&larr; Home</a>
+      <h2 class="display page-title" tabindex="-1" data-ko="게임">Game</h2>
+      <p class="kicker" data-ko="올 그린!">All Green!</p>
+      <p class="lead" data-ko="모든 카메라를 초록으로.">Turn every camera green.</p>
+      <p class="intro-copy" data-ko="물리보안 SI 엔지니어가 되어 HealthPro로 여러 현장의 카메라를 살피고, 펌웨어를 최신화하고, 장애를 원격으로 해결해 보세요. 터치나 클릭만으로 60초.">You are a physical-security SI engineer. With HealthPro, watch cameras across sites, update firmware and fix faults remotely. Tap or click &mdash; 60 seconds.</p>
+
+      <div class="gm" id="gm">
+        <div class="gm-hud">
+          <div><b id="gmTime">60</b><span data-ko="남은 시간(초)">Seconds left</span></div>
+          <div><b id="gmUp">100%</b><span data-ko="가동률">Uptime</span></div>
+          <div><b id="gmFix">0</b><span data-ko="조치 건수">Fixed</span></div>
+          <div><b id="gmBest">&ndash;</b><span data-ko="최고 점수">Best score</span></div>
+        </div>
+        <div class="gm-board" id="gmBoard"></div>
+        <div class="gm-panel" id="gmPanel" aria-live="polite"></div>
+        <div class="gm-ov" id="gmOv"></div>
+      </div>
+      <ul class="gm-legend">
+        <li class="lg-ok" data-ko="정상">Healthy</li>
+        <li class="lg-old" data-ko="펌웨어 구버전 &mdash; 눌러서 업데이트">Outdated firmware &mdash; tap to update</li>
+        <li class="lg-bad" data-ko="장애 &mdash; 눌러서 원격 진단">Fault &mdash; tap to diagnose</li>
+      </ul>
+      <p class="note" data-ko="가상의 현장과 장비로 만든 게임입니다. 기능 이름은 HealthPro 공개 릴리즈 노트를 따릅니다.">A game with fictional sites and devices. Feature names follow the public HealthPro release notes.</p>
       <a class="next" href="#contact"><span data-ko="연락처">Contact</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg></a>
     </div>
   </section>
@@ -240,6 +274,7 @@
 <script src="js/config.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/canvas.js"></script>
+<script src="js/game.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

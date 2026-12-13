@@ -10,6 +10,7 @@ Personal portfolio of Ralph Taemin Kim, Product Owner of HealthPro & HealthPro B
 |---|---|
 | About | Career summary, education, certifications, patent filing, publications, awards |
 | Product | HealthPro overview, official UI images, key capabilities, release history |
+| Game | **All Green!** — a 60-second tap/click game: keep 24 cameras at 4 fictional sites healthy with HealthPro-style actions (firmware update, remote diagnosis, reboot, PoE power-cycle, remote config) |
 | Contact | Message form and profile links |
 
 ## Features
@@ -18,7 +19,8 @@ Personal portfolio of Ralph Taemin Kim, Product Owner of HealthPro & HealthPro B
 - Light / dark theme
 - Four selectable background animations (Sprinkles, Pulse, Network, Radar) that run regardless of OS or browser reduced-motion settings
 - Optional background music, generated in the browser with the Web Audio API (no audio files, no third-party recordings)
-- Hash-based routing (`#about`, `#product`, `#contact`), no build step, no dependencies
+- Mini game with touch / mouse-click controls only; it adds no canvas, images or sounds (the background music is the only audio) and caps the background at ~30 fps while a round is running
+- Hash-based routing (`#about`, `#product`, `#game`, `#contact`), no build step, no dependencies
 
 ## Project structure
 
@@ -27,6 +29,7 @@ index.html          Markup and content (English text, Korean in data-ko attribut
 css/style.css       Styles
 js/app.js           Language, theme, routing, contact form, controls
 js/canvas.js        Background animations
+js/game.js          "All Green!" mini game (DOM-based, EN/KO strings inside)
 js/sound.js         Generative music engine
 js/config.js        Site settings (links, contact form endpoint)
 assets/healthpro/   Official HealthPro product images (WebP)
