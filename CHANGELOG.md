@@ -1,6 +1,10 @@
 # Development History
 
-Personal branding site of Ralph Taemin Kim. Status: **v1.1.0 development closed (2026-12-13); v1.0.0 released earlier the same day.**
+Personal branding site of Ralph Taemin Kim. Status: **v1.1.1 (2026-12-22); v1.1.0 closed and tagged on GitHub (2026-12-13); v1.0.0 released earlier the same day.**
+
+## v1.1.1 — 2026-12-22
+
+Content fix: the Product > Release track was missing **v1.7**. Added "Jun 2025 — v1.7: Scale to 5,000 locations, privacy controls, deeper WAVE monitoring" (KO included), between v1.6 and v1.8. Source: the public HealthPro release notes (v1.7.0, released 2025-06-11; summary: scalability up to 5,000 locations, privacy options for camera thumbnails, stronger WAVE monitoring). Patch releases 1.7.1 to 1.7.3 (bug fixes, WiseAI indicator beta) are not listed separately, in line with the other entries. Files: `index.html`, docs.
 
 ## v1.1.0 — 2026-12-13
 
